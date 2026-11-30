@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-30",
+  "rules": [
+    {
+      "id": "kimi-k3",
+      "match": { "prefixes": ["kimi-k3"] },
+      "params": {
+        "temperature": { "support": "fixed", "value": 1.0 },
+        "top_p": { "support": "fixed", "value": 0.95 }
+      }
+    },
+    {
+      "id": "openai-reasoning",
+      "match": {
+        "exact": ["gpt-5", "o1", "o3", "o1-mini", "o1-preview", "o1-pro", "o3-mini", "o3-pro", "o3-deep-research", "o4-mini", "o4-mini-deep-research"],
+        "prefixes": [
+          "gpt-5-20", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "gpt-5-codex",
+          "gpt-5.1-codex", "gpt-5.2-codex", "gpt-5.2-pro", "gpt-5.3-codex", "gpt-5.4-pro", "gpt-5.5", "gpt-5.6", "gpt-6",
+          "o1-20", "o1-mini-20", "o1-preview-20", "o1-pro-20", "o3-20", "o3-mini-20",
+          "o3-pro-20", "o3-deep-research-20", "o4-mini-20", "o4-mini-deep-research-20"
+        ]
+      },
+      "params": {
+        "temperature": { "support": "unsupported" },
+        "top_p": { "support": "unsupported" }
+      }
+    },
+    {
+      "id": "openai-default-none",
+      "match": {
+        "exact": ["gpt-5.1", "gpt-5.2", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"],
+        "prefixes": ["gpt-5.1-20", "gpt-5.2-20", "gpt-5.4-20", "gpt-5.4-mini-20", "gpt-5.4-nano-20"]
+      },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 2, "default": 1 },
+        "top_p": { "support": "adjustable", "min": 0, "max": 1, "default": 1 }
+      }
+    },
+    {
+      "id": "openai-gpt-4",
+      "match": { "prefixes": ["gpt-4o", "gpt-4.1"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 2, "default": 1 },
+        "top_p": { "support": "adjustable", "min": 0, "max": 1, "default": 1 }
+      }
+    },
+    {
+      "id": "grok-4-new",
+      "match": { "prefixes": ["grok-4.20", "grok-4.3", "grok-4.5", "grok-4.6", "grok-4.7", "grok-4-fast", "grok-4-1-fast"], "exact": ["grok-4-0709"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 1 },
+        "top_p": { "support": "adjustable", "min": 0, "max": 0.95, "default": 0.95 }
+      }
+    },
+    {
+      "id": "grok-legacy",
+      "match": { "prefixes": ["grok-3"], "exact": ["grok-4"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 1, "default": 0.7 },
+        "top_p": { "support": "adjustable", "min": 0, "max": 0.95, "default": 0.95 }
+      }
+    },
+    {
+      "id": "gemini-sampling-ignored",
+      "match": { "prefixes": ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash", "gemini-4-"] },
+      "params": {
+        "temperature": { "support": "unsupported" },
+        "top_p": { "support": "unsupported" }
+      }
+    },
+    {
+      "id": "gemini-3",
+      "match": { "prefixes": ["gemini-3"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 2, "default": 1 },
+        "top_p": { "support": "adjustable", "min": 0, "max": 1 }
+      }
+    },
+    {
+      "id": "deepseek-v4",
+      "match": { "exact": ["deepseek-v4-pro"] },
+      "params": {
+        "temperature": { "support": "fixed", "value": 1.0 },
+        "top_p": { "support": "fixed", "value": 1.0 }
+      }
+    },
+    {
+      "id": "deepseek-flash",
+      "match": { "exact": ["deepseek-flash", "deepseek-v4-flash", "deepseek-v4-flash-vision-exp"] },
+      "params": {
+        "temperature": { "support": "fixed", "value": 1.0 },
+        "top_p": { "support": "adjustable", "min": 0.95, "max": 1, "default": 1 }
+      }
+    },
+    {
+      "id": "qwen3.8-max-flash",
+      "match": { "prefixes": ["qwen3.8-max", "qwen3.8-flash"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0.6, "max": 1.99, "default": 1 },
+        "top_p": { "support": "adjustable", "min": 0.01, "max": 1, "default": 0.95 }
+      }
+    },
+    {
+      "id": "qwen3",
+      "match": { "prefixes": ["qwen3"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 1.99 },
+        "top_p": { "support": "adjustable", "min": 0.01, "max": 1 }
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "match": { "exact": ["qwen4-max"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 1.99, "default": 1 },
+        "top_p": { "support": "adjustable", "min": 0.01, "max": 1, "default": 0.95 }
+      }
+    },
+    {
+      "id": "claude-no-sampling",
+      "match": {
+        "prefixes": [
+          "claude-opus-4-7", "claude-opus-4.7", "claude-opus-4-8", "claude-opus-4.8",
+          "claude-opus-5", "claude-sonnet-5", "claude-haiku-5-5", "claude-haiku-5.5", "claude-fable-5", "claude-mythos-"
+        ]
+      },
+      "params": {
+        "temperature": { "support": "unsupported" },
+        "top_p": { "support": "unsupported" }
+      }
+    },
+    {
+      "id": "claude",
+      "match": { "prefixes": ["claude-"] },
+      "params": {
+        "temperature": { "support": "adjustable", "min": 0, "max": 1, "default": 1 },
+        "top_p": { "support": "unsupported" }
+      }
+    }
+  ]
+}
